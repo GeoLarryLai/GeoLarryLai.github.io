@@ -62,8 +62,8 @@
       <section class="block">
         <h2>Overview</h2>
         <div class="prose">
-          <p>Many older wells exist only as printed logs. pyLogDigitizer does the tedious parts of digitizing them: it finds the tracks, grid and depth numbers, reads the curve names and scales from the header, tells the curves apart and traces each one into a LAS file. On colour scans the ink colour separates the curves; on black-and-white scans their line style does.</p>
-          <p>The package is under active development. Many functions are experimental and not fully validated; check the traces before using the results.</p>
+          <p>Many older wells exist only as printed logs. pyLogDigitizer does the tedious parts of digitizing them: it finds the tracks, grid and depth numbers, reads the curve names and scales from the header, tells the curves apart and traces each one into a LAS file. It is machine-learning assisted: a bundled U-Net classifies each scan pixel as paper, grid, curve, or text, and deep-learning OCR reads the header. On colour scans the ink colour separates the curves; on black-and-white scans their line style, or following each stroke, does. A distorted scan can be straightened so the depth lines sit level and the grid is squared up, and the printed grid can then be cleared. A local browser app lets you check and fix every step. Everything runs on your own computer; nothing is uploaded.</p>
+          <p>The package is under active development. Many parts are experimental and not fully validated; check the traces before using the results. It is meant for quick assessments and reasonably good LAS output. It is not a replacement for professional digitization services on critical, complex, or poor-quality sheets.</p>
         </div>
       </section>
 
@@ -98,14 +98,29 @@ pip install -e .</code></pre>
         <h2>What it can do</h2>
         <div class="feature-grid">
           <div class="feature"><span class="num">01</span><h3>Colour scans</h3><p>Tell the curves apart by ink colour on colour image scans.</p></div>
-          <div class="feature"><span class="num">02</span><h3>Black-and-white scans</h3><p>Tell the curves apart by line style: solid, dashed or dotted, thin or thick.</p></div>
-          <div class="feature"><span class="num">03</span><h3>ML-assisted layout and header</h3><p>A bundled U-Net (a small neural network) sorts every pixel of a scan into paper, grid, curve or text so tracing follows only curve ink, and deep-learning OCR reads curve names and scales from the header. Both are pretrained, run on an ordinary computer with no training per file, and can be retrained on your own scans.</p></div>
-          <div class="feature"><span class="num">04</span><h3>LAS out</h3><p>Write LAS 2.0 at 0.5 ft by default, or any depth step you type, never smoothed; off-scale stretches are read on the backup scale where they wrap back in.</p></div>
-          <div class="feature"><span class="num">05</span><h3>Vector and mixed PDFs</h3><p>Vector PDFs (curves stored as lines, not pixels) are detected automatically and read straight from the file, with no tracing; mixed PDFs take the header from the PDF text and trace the curves (experimental).</p></div>
+          <div class="feature"><span class="num">02</span><h3>Black-and-white scans</h3><p>Tell the curves apart by line style (solid, dashed or dotted, thin or thick), or by following more than one stroke in the same track. Line-style recognition looks at width, dash pattern, colour, position and direction together. It is on by default and can be turned off.</p></div>
+          <div class="feature"><span class="num">03</span><h3>Follow the ink</h3><p>Each curve is followed along its own ink. Dashed and dotted lines are followed piece by piece, jumping the small gaps to the next dash or dot of the same line; the gaps stay empty in the LAS, never filled in.</p></div>
+          <div class="feature"><span class="num">04</span><h3>Straighten and square up</h3><p>Straighten a crooked, sheared or bent raster scan so the depth lines sit level and the grid is squared up. Straight scans can skip this. Depth-line spacing can be evened.</p></div>
+          <div class="feature"><span class="num">05</span><h3>Grid removal</h3><p>Clear the printed grid on a straightened black-and-white scan, including a grid that shears slowly down the hole, without treating a near-vertical curve as a grid line. Curve ink that crosses or runs along a grid line is kept.</p></div>
+          <div class="feature"><span class="num">06</span><h3>Layout and header</h3><p>Find tracks, grid lines and depth numbers on their own, and read curve names and scales with deep-learning OCR. A bundled U-Net classifies each scan pixel as paper, grid, curve, or text.</p></div>
+          <div class="feature"><span class="num">07</span><h3>Curve names</h3><p>Curves are named with common industry mnemonics, for example GR, SP, CALI, SN (16-inch short normal), LN (64-inch long normal), RLAT (lateral) and ILD (deep induction). The names can be edited, and extra aliases can be added.</p></div>
+          <div class="feature"><span class="num">08</span><h3>LAS out</h3><p>Write LAS 2.0 at 0.5 ft by default, or any depth step you type, never smoothed. Off-scale stretches are read on the backup scale where they wrap back in, only when the header prints a backup scale and the wrapped piece joins the main curve within half a small grid division (adjustable).</p></div>
+          <div class="feature"><span class="num">09</span><h3>Vector and mixed PDFs</h3><p>Vector PDFs (curves stored as lines, not pixels) are detected automatically and read straight from the file, with no tracing; mixed PDFs take the header from the PDF text and trace the curves (experimental).</p></div>
         </div>
         <div class="prose">
-          <p>It opens TIFF, PNG, JPEG and PDF, plus an optional LAS file as a reference. Scanned PDFs are read from the image on the first page; digital-print PDFs that still carry vector curves are read straight from their line drawings (experimental). Multi-page files use only the first page, except vector PDFs, where the page with the curves is found on its own.</p>
-          <p><strong>Limitations.</strong> It works best on colour scans. Black-ink scans have higher uncertainty, since there is no colour to say which stroke belongs to which curve. It needs a readable header and printed scales (or you type them in the app), and so far it has been tested on Kansas Geological Survey style sheets.</p>
+          <p>It opens TIFF, PNG, JPEG and PDF, plus an optional LAS file as a reference. Scanned PDFs are read from the image on the first page; digital-print PDFs that still carry vector curves are read straight from their line drawings (experimental). Multi-page files use only the first page, except vector PDFs, where the page with the curves is found on its own. If you open a reference LAS, you can check a trace against it (r and RMS) in Check and save before you save. The LAS is used only for that check, not to pick a depth section or to guide the trace.</p>
+          <p><strong>Limitations.</strong> It is meant for quick assessments and reasonably good LAS output, not as a replacement for professional digitization services on critical, complex, or poor-quality sheets. It works best on colour scans. Black-ink scans have higher uncertainty, since there is no colour to say which stroke belongs to which curve. Line style is soft evidence: where two curves touch or overlap for a long stretch, the trace can follow the wrong line there, so check those places in the app. On some black-and-white scans both line styles are found, but a faint dotted curve is still traced along the solid one, or a thick track border is taken for a curve. Dashed and dotted curves have more empty samples, because the gaps are not filled in. Gridline removal can leave small bits of a grid line, or remove a short piece of a curve that runs exactly along a grid line. It needs a readable header and printed scales (or you type them in the app). So far it has been tested on Kansas Geological Survey style sheets.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Straightening a skewed scan</h2>
+        <div class="prose">
+          <p><strong>SHUMWAY 4 (KGS).</strong> The lower part of the original scan leans about 1.3&deg;. The app finds the printed grid, straightens the sheet, evens the depth-line spacing (largest move 22.3 px), and clears the grid. A walkthrough of these stages, then the same stages on a second well (EWY Dan 5), then a trace checked against the official LAS, sits below the IBDP CCS1 app clip in the Interactive app section.</p>
+          <p class="fig-cap">Data: SHUMWAY 4, Ben C. W. Hyde, Jr. &amp; Isern-Wells, API 15-159-72403, Rice County, Kansas; scan 62975.tif and its LAS, from the <a href="https://chasm.kgs.ku.edu/ords/qualified.well_page.DisplayWell?f_kid=1001280184">KGS well page</a>.</p>
+        </div>
+        <div class="gallery">
+          <figure class="wide"><img src="figures/app_step1_stages_shumway.webp" width="2000" height="1351" loading="lazy" alt="SHUMWAY 4 through the straighten stages: original scan, detected grid, straightened sheet, depth-line spacing evened, and the grid removed"><figcaption>SHUMWAY 4 (KGS): on a log interval (left), the original sheet, the detected grid (blue depth lines, orange track lines), the sheet straightened with the corrected grid, and depth-line spacing evened; then (centre) the whole original sheet and the whole straightened sheet side by side, with only a few grid lines drawn so the scan stays visible; and (right) a closer look after the printed grid is removed.</figcaption></figure>
         </div>
       </section>
 
@@ -144,7 +159,7 @@ pip install -e .</code></pre>
           <button class="copy" type="button">Copy</button>
         </div>
         <div class="prose">
-          <p>Run it in a folder with your scans. It opens a local browser app that walks a scan through five tabs: open the scan, check tracks and depth, check the curves and their OCR&#8217;d header and scales, trace and fix, then check the logs beside the scan and save the LAS.</p>
+          <p>Run it in a folder with your scans. It opens a local browser app that walks a scan through five tabs: <strong>Open scan</strong>, <strong>Tracks and depth</strong>, <strong>Curves</strong>, <strong>Trace and fix</strong>, and <strong>Check and save</strong>. A crooked raster can be straightened in Open scan. In Trace and fix the app finds stretches where a curve is drawn and leaves blank stretches and printed headers or legends empty; you can adjust those stretches, then retrace. On a straightened black-and-white scan, &#8220;grid removed&#8221; in Trace and fix shows the sheet after the printed grid has been cleared. A vector PDF is recognised automatically; the tracing steps are hidden and the app goes to <strong>Check and save</strong>.</p>
         </div>
         <figure class="media-block">
           <video controls autoplay muted loop playsinline preload="metadata" poster="videos/app_demo_stone_color-poster.webp" width="1280" height="720" aria-label="The local browser app on the STONE 5-19 colour raster: open the scan, check tracks and depth, the curves and header, trace, then check and save.">
@@ -159,6 +174,13 @@ pip install -e .</code></pre>
             <source src="videos/app_demo_vector_ccs1.mp4" type="video/mp4">
           </video>
           <figcaption>IBDP CCS1 vector PDF in the app: recognised as a vector PDF, so tracing is skipped and it goes straight to checking and saving, here against the LAS it was plotted from. The loading wait is sped up.</figcaption>
+        </figure>
+        <figure class="media-block" style="margin-top:2rem">
+          <video controls muted loop playsinline preload="metadata" poster="videos/app_walkthrough_050-poster.webp" width="1280" height="720" aria-label="A 0.5.0 walkthrough of the local browser app: SHUMWAY 4 straightened and traced, EWY Dan 5, and a scan with a solid and a dotted line in one track.">
+            <source src="videos/app_walkthrough_050.webm" type="video/webm">
+            <source src="videos/app_walkthrough_050.mp4" type="video/mp4">
+          </video>
+          <figcaption>A 0.5.0 walkthrough (captions only, about 57 s): SHUMWAY 4 from the distorted scan to the straightened sheet with the grid corrected, the printed grid removed, the trace along the curve&#8217;s own ink with its curve anchors turned on, and the check against the official LAS; then the same stages on EWY Dan 5, the two scales of track 2 in the header, two curves in that track told apart by line style, and the LAS file saved; last, a third scan where the app finds a solid line and a dotted line in one track and marks the ink of each.</figcaption>
         </figure>
       </section>
 
@@ -179,7 +201,7 @@ pip install -e .</code></pre>
       <section class="block">
         <h2>Citation</h2>
         <div class="cite-box">
-          <p>Lai, L.S.-H. (2026) pyLogDigitizer (version 0.4.0). Zenodo, <a href="https://doi.org/10.5281/zenodo.24166606">https://doi.org/10.5281/zenodo.24166606</a></p>
+          <p>Lai, L.S.-H. (2026) pyLogDigitizer (version 0.5.0). Zenodo, <a href="https://doi.org/10.5281/zenodo.24729066">https://doi.org/10.5281/zenodo.24729066</a></p>
         </div>
         <p>All versions: <a href="https://doi.org/10.5281/zenodo.23832013">https://doi.org/10.5281/zenodo.23832013</a>.</p>
         <p>pyLogDigitizer is under the GNU Affero General Public License 3.0 or later. You are free to use, modify, and share it; anyone distributing modified code or running a modified version as a network service must share its source under the same license.</p>
