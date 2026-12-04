@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pyTo3D · Larry Syu-Heng Lai</title>
+  <meta name="description" content="pyTo3D turns photos, panoramas, 360 images, handheld video and 360 video into 3D meshes and Gaussian splats on your own computer, with a local browser app. Nothing is uploaded.">
+  <meta property="og:title" content="pyTo3D · Larry Syu-Heng Lai">
+  <meta property="og:description" content="pyTo3D turns photos, panoramas, 360 images, handheld video and 360 video into 3D meshes and Gaussian splats on your own computer, with a local browser app. Nothing is uploaded.">
+  <meta property="og:image" content="https://www.geolarrylai.com/assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/style.css?v=20261112a">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">Larry Syu-Heng Lai<span>Quantitative geoscientist</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../about.html">About</a><a href="../../projects.html" aria-current="page">Projects</a><a href="../../research/index.html">Research</a></nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <header class="page-head contour-bg">
+      <div class="wrap">
+        <a class="back" href="../../projects.html">&larr; Projects</a>
+        <p class="label">Python &middot; Photos and video to 3D</p>
+        <h1>pyTo3D</h1>
+        <p class="lede">pyTo3D turns a single photo, a panorama, a 360 photo, a phone video or a 360 video into a 3D model on your own computer, with a local browser app to walk you through each step. Nothing is uploaded.</p>
+        <ul class="btn-row">
+          <li><a class="btn-pill" href="https://github.com/GeoLarryLai/pyTo3D">GitHub</a></li>
+          <li><a class="btn-pill outline" href="https://doi.org/10.5281/zenodo.24814937">Zenodo</a></li>
+          <li><a class="btn-pill outline" href="https://pypi.org/project/pyto3d/">PyPI</a></li>
+        </ul>
+        <div class="head-badges">
+          <p>
+            <a href="https://doi.org/10.5281/zenodo.24814937"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24814937-blue" alt="DOI" height="20"></a>
+            <a href="https://github.com/GeoLarryLai/pyTo3D/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-lightgrey" alt="License" height="20"></a>
+          </p>
+          <p>
+            <a href="https://pypi.org/project/pyto3d/"><img src="https://img.shields.io/badge/python-3.10%2B-lightgrey" alt="Python versions" height="20"></a>
+            <a href="https://pypi.org/project/pyto3d/"><img src="https://img.shields.io/pypi/v/pyto3d?color=orange" alt="PyPI version" height="20"></a>
+            <a href="https://pepy.tech/projects/pyto3d"><img src="https://img.shields.io/pepy/dt/pyto3d?label=pypi%20downloads&color=orange" alt="PyPI downloads" height="20"></a>
+          </p>
+        </div>
+        <img class="head-mark" src="logo-mark.webp" width="480" height="480" alt="pyTo3D logo">
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <section class="block">
+        <h2>Overview</h2>
+        <div class="prose">
+          <p>pyTo3D turns a single photo, a panorama, a 360 photo, a phone video or a 360 video into a 3D model on your own computer. Photos get a depth estimate from open-licensed AI models. Videos get camera positions (COLMAP) and a Gaussian splat (Brush). Every model can become a point cloud, a mesh and a closed, hole-filled mesh for 3D printing, in real-world size. A local browser app walks you through each step, and nothing is uploaded.</p>
+          <p>The package is at an early stage of development. Many parts are experimental and not yet validated. Sizes from the model are estimates; check them before relying on them.</p>
+        </div>
+        <!-- TODO: app demo video (autoplay muted loop playsinline controls, videos/pyTo3D_social_web.mp4 + poster) goes here once the re-made video is ready. -->
+      </section>
+
+      <section class="block">
+        <h2>Installation</h2>
+        <p>Requires Python 3.10 or newer. From PyPI:</p>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>pip install pyto3d</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p>From GitHub (latest development version):</p>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>pip install git+https://github.com/GeoLarryLai/pyTo3D</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p>or from a local clone:</p>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>git clone https://github.com/GeoLarryLai/pyTo3D
+cd pyTo3D
+pip install -e .</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p>Then start the app with <code>pyto3d-app</code>. A few features need one more package, installed on its own: <code>pi-heif</code> (or <code>pillow-heif</code>) for iPhone HEIC photos, <code>numba</code> for faster splat drawing on a processor, and <code>DracoPy</code> for smaller GLB mesh exports. Model weights and the Brush program download once, on first use, into a cache folder (about 0.1 to 1.4 GB per model, 40 to 160 MB for Brush).</p>
+      </section>
+
+      <section class="block">
+        <h2>What it can do</h2>
+        <div class="feature-grid">
+          <div class="feature"><span class="num">01</span><h3>Photos, panoramas and 360 photos</h3><p>A depth estimate from open-licensed AI models becomes a point cloud and a mesh: a relief plaque from one photo, a 3D scene from a panorama, a full room or landscape from a 360 photo.</p></div>
+          <div class="feature"><span class="num">02</span><h3>Phone and 360 video</h3><p>Camera positions from COLMAP and a Gaussian splat trained with Brush, with the training steps and picture size set in the app. A 360 video is solved as one camera rig of 12 views.</p></div>
+          <div class="feature"><span class="num">03</span><h3>Real size</h3><p>A metric depth model gives a first size, marked estimated. Type a known size, or click both ends of something you know and enter its length, and the size is marked calibrated.</p></div>
+          <div class="feature"><span class="num">04</span><h3>Model tools and animations</h3><p>Fill holes, remove floaters and loose pieces, simplify, turn a splat or point cloud into a mesh. For videos, one combined animation of the build-up, the capture path and an orbit.</p></div>
+          <div class="feature"><span class="num">05</span><h3>3D printing and Blender</h3><p>A closed, hole-filled solid with an optional flat base (STL and 3MF), plus meshes, point clouds and splats (GLB, OBJ, PLY, SPZ) in meters for Blender and other 3D apps.</p></div>
+        </div>
+        <div class="prose">
+          <p><strong>Limitations.</strong> One photo cannot show what is behind the subject, so the back of a photo model is guessed. Splat training needs a GPU to finish in reasonable time (about 70 minutes for the defaults on a fast laptop GPU; many hours on a processor alone). Shiny, moving or textureless surfaces and empty sky reconstruct poorly. Colors are not kept in the printable mesh.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Running it</h2>
+        <div class="prose">
+          <p>Run <code>pyto3d-app</code> to open the app in your browser, or <code>pyto3d photo.jpg</code> on the command line. Drop a file on the start page, or pick <strong>Photo types</strong>, <strong>Video types</strong> or <strong>Open model</strong>. The steps are <strong>Open</strong>, <strong>Preview</strong>, <strong>Build 3D</strong>, <strong>View &amp; scale</strong> and <strong>Model tools</strong>. It checks memory, processor cores and GPU (NVIDIA CUDA or Apple silicon) and picks working sizes to match, so the same steps run on a small laptop or a large workstation. Five notebooks run every step in Python: single photo, panorama, 360 photo, phone video and 360 video.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Citation</h2>
+        <div class="cite-box">
+          <p>Lai, L.S.-H. (2026) pyTo3D (version 0.1.0). Zenodo, <a href="https://doi.org/10.5281/zenodo.24814938">https://doi.org/10.5281/zenodo.24814938</a></p>
+        </div>
+        <p>All versions: <a href="https://doi.org/10.5281/zenodo.24814937">https://doi.org/10.5281/zenodo.24814937</a>.</p>
+        <p>pyTo3D is under the GNU Affero General Public License 3.0 or later. You are free to use, modify, and share it; anyone distributing modified code or running a modified version as a network service must share its source under the same license.</p>
+      </section>
+
+      <a class="next-link" href="../SubsurfiX/index.html">
+        <span class="label">Next project</span>
+        <strong class="has-next-icon"><img class="next-icon" src="../SubsurfiX/icon.png" width="44" height="44" style="width:clamp(32px,1.2rem + 1.6vw,48px);height:auto;margin:0" alt="">SubsurfiX <span aria-hidden="true">&rarr;</span></strong>
+        <em>Automated workflows for subsurface geological analysis to reservoir modeling, with a Rust core and a Python interface.</em>
+      </a>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-contour" aria-hidden="true"></div>
+    <div class="wrap footer-base">
+      <p class="footer-copy">&copy; 2026 Larry Syu-Heng Lai</p>
+    </div>
+  </footer>
+  <script src="../../js/site.js"></script>
+  <script src="../../js/pypi-version.js" defer></script>
+</body>
+</html>
