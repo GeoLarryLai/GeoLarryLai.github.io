@@ -67,6 +67,28 @@
   // Respect reduced motion: do not autoplay videos.
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  } else {
+    // Browsers often allow only one autoplay video at load. Set muted on
+    // the element, play each one when it enters the view, and pause it when
+    // it leaves, so every clip can start.
+    var autoVideos = document.querySelectorAll('video[autoplay]');
+    autoVideos.forEach(function (v) {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+    });
+    function tryPlay(v) { v.play().catch(function () {}); }
+    if (!('IntersectionObserver' in window)) {
+      autoVideos.forEach(tryPlay);
+    } else {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) tryPlay(e.target);
+          else e.target.pause();
+        });
+      }, { threshold: 0.2 });
+      autoVideos.forEach(function (v) { vio.observe(v); });
+    }
   }
 
   // Scroll fade-in: reveal [data-reveal] items as they enter the view, in order within each batch.

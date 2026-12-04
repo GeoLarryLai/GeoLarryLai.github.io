@@ -355,7 +355,12 @@ body.home main { padding: 0; }
 
 .prose { max-width: 50rem; }
 .prose p { margin: 0.7rem 0; }
-.prose ul { padding-left: 1.2rem; }
+.prose ul, .prose ol { padding-left: 1.2rem; }
+.prose li { margin: 0.45rem 0; }
+.prose .table-wrap { overflow-x: auto; margin: 0.8rem 0 1.2rem; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.5rem 0.85rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+.prose th { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .note {
   background: #fff;
   border-left: 4px solid var(--ridge-2);

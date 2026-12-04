@@ -14,7 +14,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../css/style.css?v=20261112a">
+  <link rel="stylesheet" href="../../css/style.css?v=20261204b">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -62,16 +62,6 @@
           <p>pyTo3D turns a single photo, a panorama, a 360 photo, a phone video or a 360 video into a 3D model on your own computer. Photos get a depth estimate from open-licensed AI models. Videos get camera positions (COLMAP) and a Gaussian splat (Brush). Every model can become a point cloud, a mesh and a closed, hole-filled mesh for 3D printing, in real-world size. A local browser app walks you through each step, and nothing is uploaded.</p>
           <p>The package is at an early stage of development. Many parts are experimental and not yet validated. Sizes from the model are estimates; check them before relying on them.</p>
         </div>
-        <figure class="media-block" style="margin-top:2rem">
-          <video src="videos/pyTo3D_social_web.mp4?v=20261204a" poster="videos/pyTo3D_social_web-poster.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="The whole pyTo3D app demo: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh." style="width:100%;max-width:960px;display:block;margin:0 auto"></video>
-          <figcaption>The whole app demo (about 3 minutes): a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.</figcaption>
-        </figure>
-        <figure class="media-block" style="margin-top:2rem">
-          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/app_teaser-poster.webp" width="960" height="542" aria-label="A few moments from the pyTo3D app demo: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.">
-            <source src="figures/app_teaser.mp4" type="video/mp4">
-          </video>
-          <figcaption>A few moments from the app: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.</figcaption>
-        </figure>
       </section>
 
       <section class="block">
@@ -93,19 +83,51 @@ cd pyTo3D
 pip install -e .</code></pre>
           <button class="copy" type="button">Copy</button>
         </div>
-        <p>Then start the app with <code>pyto3d-app</code>. A few features need one more package, installed on its own: <code>pi-heif</code> (or <code>pillow-heif</code>) for iPhone HEIC photos, <code>numba</code> for faster splat drawing on a processor, and <code>DracoPy</code> for smaller GLB mesh exports. Model weights and the Brush program download once, on first use, into a cache folder (about 0.1 to 1.4 GB per model, 40 to 160 MB for Brush).</p>
+        <p>Then start the app with <code>pyto3d-app</code>. A few features need one more package, installed on its own:</p>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>pip install pi-heif</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p>for iPhone HEIC photos (or <code>pillow-heif</code> if you prefer),</p>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>pip install numba</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p>for faster splat drawing on a processor, and</p>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>pip install DracoPy</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p>for smaller GLB mesh exports. Model weights and the Brush program download once, on first use, into a cache folder (about 0.1 to 1.4 GB per model, 40 to 160 MB for Brush).</p>
       </section>
 
       <section class="block">
         <h2>What it can do</h2>
-        <div class="feature-grid">
-          <div class="feature"><span class="num">01</span><h3>Photos, panoramas and 360 photos</h3><p>A depth estimate from open-licensed AI models becomes a point cloud and a mesh: a relief plaque from one photo, a 3D scene from a panorama, a full room or landscape from a 360 photo.</p></div>
-          <div class="feature"><span class="num">02</span><h3>Phone and 360 video</h3><p>Camera positions from COLMAP and a Gaussian splat trained with Brush, with the training steps and picture size set in the app. A 360 video is solved as one camera rig of 12 views.</p></div>
-          <div class="feature"><span class="num">03</span><h3>Real size</h3><p>A metric depth model gives a first size, marked estimated. Type a known size, or click both ends of something you know and enter its length, and the size is marked calibrated.</p></div>
-          <div class="feature"><span class="num">04</span><h3>Model tools and animations</h3><p>Fill holes, remove floaters and loose pieces, simplify, turn a splat or point cloud into a mesh. For videos, one combined animation of the build-up, the capture path and an orbit.</p></div>
-          <div class="feature"><span class="num">05</span><h3>3D printing and Blender</h3><p>A closed, hole-filled solid with an optional flat base (STL and 3MF), plus meshes, point clouds and splats (GLB, OBJ, PLY, SPZ) in meters for Blender and other 3D apps.</p></div>
-        </div>
         <div class="prose">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Input</th><th>Files</th><th>What you get</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Single photo</td><td>JPEG, PNG, TIFF, WebP, HEIC</td><td>depth estimate, point cloud, mesh, relief plaque (the hidden back side is guessed)</td></tr>
+                <tr><td>Panorama</td><td>wide photo (2.3:1 or wider)</td><td>a 3D scene you can look around in</td></tr>
+                <tr><td>360 photo</td><td>2:1 equirectangular JPEG or PNG</td><td>a full 3D room or landscape around the camera, tiny-planet plaque</td></tr>
+                <tr><td>Phone video</td><td>MOV, MP4, M4V</td><td>camera path, sparse points, Gaussian splat, mesh</td></tr>
+                <tr><td>360 video</td><td>stitched 2:1 MP4</td><td>camera path through every cut, sparse points, Gaussian splat, mesh</td></tr>
+                <tr><td>3D scan or model</td><td>OBJ, GLB, PLY, SPZ or STL (for example from Polycam or Scaniverse)</td><td>opened straight in the viewer</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Real size.</strong> A metric depth model gives a first size, marked <em>estimated</em>. Type a known size, or click both ends of something you know and enter its length; the size is then marked <em>calibrated</em>.</li>
+            <li><strong>Splat training you can tune.</strong> Training steps and picture size are set in the app. The defaults (40,000 steps; 1600 px for phone video, 800 px for 360 video) give the sharpest result.</li>
+            <li><strong>Animations.</strong> For videos, one combined video: the model builds up, the camera flies to the first camera, follows the whole capture path, flies out and circles the model once. Separate build-up and fly-through videos are also available.</li>
+            <li><strong>Model tools.</strong> Fill holes, remove floaters and loose pieces, simplify, turn a splat or point cloud into a mesh.</li>
+            <li><strong>Exports for Blender and other 3D apps.</strong> Mesh (GLB, OBJ, PLY), point cloud (PLY) and Gaussian splat (PLY, and SPZ for web viewers), in meters.</li>
+            <li><strong>3D printing.</strong> A closed, hole-filled solid with an optional flat base, in millimeters (STL and 3MF), plus the same solid as OBJ and GLB for Blender. Photos can print as a relief plaque, 360 photos as a tiny-planet plaque.</li>
+            <li><strong>Runs on ordinary computers.</strong> It checks memory, processor cores and GPU (NVIDIA CUDA or Apple silicon) and picks working sizes to match. <em>Standard</em> leaves room for other work; <em>Boost</em> uses most of the computer. It stops with a clear message instead of freezing the computer.</li>
+          </ul>
           <p><strong>Limitations.</strong> One photo cannot show what is behind the subject, so the back of a photo model is guessed. Splat training needs a GPU to finish in reasonable time (about 70 minutes for the defaults on a fast laptop GPU; many hours on a processor alone). Shiny, moving or textureless surfaces and empty sky reconstruct poorly. Colors are not kept in the printable mesh.</p>
         </div>
       </section>
@@ -153,12 +175,41 @@ pip install -e .</code></pre>
           <figcaption>An early test: a short handheld clip of a painting, turned into a splat.</figcaption>
         </figure>
         </div>
+        <div class="prose">
+          <p>Five notebooks run every step in Python, with explanations and settings at the top: single photo, panorama, 360 photo, phone video and 360 video.</p>
+        </div>
       </section>
 
       <section class="block">
-        <h2>Running it</h2>
+        <h2>Interactive app</h2>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>pyto3d-app</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
         <div class="prose">
-          <p>Run <code>pyto3d-app</code> to open the app in your browser, or <code>pyto3d photo.jpg</code> on the command line. Drop a file on the start page, or pick <strong>Photo types</strong>, <strong>Video types</strong> or <strong>Open model</strong>. The steps are <strong>Open</strong>, <strong>Preview</strong>, <strong>Build 3D</strong>, <strong>View &amp; scale</strong> and <strong>Model tools</strong>. It checks memory, processor cores and GPU (NVIDIA CUDA or Apple silicon) and picks working sizes to match, so the same steps run on a small laptop or a large workstation. Five notebooks run every step in Python: single photo, panorama, 360 photo, phone video and 360 video.</p>
+          <p>Run <code>pyto3d-app</code> to open the app in your browser, or <code>pyto3d-app my_projects</code> to keep projects in another folder.</p>
+        </div>
+        <figure class="media-block">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/app_teaser-poster.webp" width="960" height="542" aria-label="A few moments from the pyTo3D app demo: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.">
+            <source src="figures/app_teaser.mp4" type="video/mp4">
+          </video>
+          <figcaption>A few moments from the app: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.</figcaption>
+        </figure>
+        <figure class="media-block" style="margin-top:2rem">
+          <video controls autoplay muted loop playsinline preload="auto" poster="videos/pyTo3D_social_web-poster.webp" width="1280" height="720" aria-label="The whole pyTo3D app demo: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.">
+            <source src="videos/pyTo3D_social_web.mp4?v=20261204b" type="video/mp4">
+          </video>
+          <figcaption>The whole app demo (about 3 minutes): a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Drop a file on the start page, or pick <strong>Photo types</strong>, <strong>Video types</strong> or <strong>Open model</strong>. The left rail shows the steps; finished steps get a check mark and you can go back to any of them.</p>
+          <ol>
+            <li><strong>Open.</strong> pyTo3D guesses the input type and says so in one sentence; you can pick another. Short capture tips are shown here.</li>
+            <li><strong>Preview.</strong> A depth map for photos, or the sharpest frames for videos.</li>
+            <li><strong>Build 3D.</strong> One button, with a rough estimate of time, memory and disk. <em>More options</em> holds the depth model, detail settings and, for videos, the camera solver, the feature matching and the splat training settings. An interrupted run continues from the last finished step.</li>
+            <li><strong>View &amp; scale.</strong> Orbit or walk (WASD) through the model, with a size box. <strong>Enter VR</strong> appears when the browser supports it. Check or set the real size here: type one size, or click the two ends of something you know and type its length. Each known object gets its own colour, as a line with two dots on the model and as a row in the side panel. With two or more, the size is their average, and the panel says how far apart they are.</li>
+            <li><strong>Model tools.</strong> View, repair, convert to a mesh, and export, including the printable mesh and, for videos, the animations.</li>
+          </ol>
         </div>
         <figure class="media-block" style="margin-top:2rem">
           <video controls autoplay muted loop playsinline preload="metadata" poster="figures/app_calibration-poster.webp" width="960" height="542" aria-label="Setting the real size in the app with two known objects">
@@ -166,6 +217,21 @@ pip install -e .</code></pre>
           </video>
           <figcaption>Setting the real size with two known objects. Each known length has its own colour, as a line with two dots on the model and as a row in the side panel.</figcaption>
         </figure>
+        <div class="prose">
+          <p>The Models page lists every downloadable model with its size and license, can download or delete each one, and can switch to offline mode.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Command line</h2>
+        <div class="tabs" data-copy-root>
+          <pre data-copy-src><code>pyto3d photo.jpg                                      # all steps with default choices
+pyto3d video.mov --mode boost --print                 # use more of the computer, and make a print file
+pyto3d video.mov --splat-steps 10000 --splat-px 800   # faster, softer splat
+pyto3d video.mov --animations                         # one combined video (or: separate, all)
+pyto3d photo.jpg --printable                          # hole-filled closed mesh for printing and Blender</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
       </section>
 
       <section class="block">
@@ -191,7 +257,7 @@ pip install -e .</code></pre>
       <p class="footer-copy">&copy; 2026 Larry Syu-Heng Lai</p>
     </div>
   </footer>
-  <script src="../../js/site.js"></script>
+  <script src="../../js/site.js?v=20261204b"></script>
   <script src="../../js/pypi-version.js" defer></script>
 </body>
 </html>
