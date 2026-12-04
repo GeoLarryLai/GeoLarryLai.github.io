@@ -490,6 +490,17 @@ figure img { border-radius: 12px; }
 .page-head h1 { margin: 0 0 0.6rem; font-size: clamp(2.1rem, 1.3rem + 3vw, 3.75rem); text-wrap: balance; }
 .page-head h1.long { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.1rem); max-width: 22em; }
 .page-head .lede { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); max-width: 42rem; margin: 0 0 1.4rem; color: var(--muted); }
+.page-head.wide-lede .lede { max-width: none; }
+/* About closing photo: same full-bleed fade as Home. A shorter mask keeps the taller 16:9
+   hiking image from leaving a large empty gap above the ridge (Home's aerial is ~3.7:1). */
+main:has(+ .site-footer + .closing) { padding-bottom: 1.25rem; }
+.site-footer:has(+ .closing) { padding-bottom: 0.4rem; }
+.closing:not(:has(.closing-contact)) { margin-top: 0; }
+.closing:not(:has(.closing-contact)) .closing-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.25) 16%, #000 36%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.25) 16%, #000 36%);
+}
+
 .back { display: inline-block; margin: 0 0 1.4rem; font-size: 0.9rem; font-weight: 700; color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--rust); }
 
