@@ -63,6 +63,12 @@
           <p>The package is at an early stage of development. Many parts are experimental and not yet validated. Sizes from the model are estimates; check them before relying on them.</p>
         </div>
         <!-- TODO: app demo video (autoplay muted loop playsinline controls, videos/pyTo3D_social_web.mp4 + poster) goes here once the re-made video is ready. -->
+        <figure class="media-block" style="margin-top:2rem">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/app_teaser-poster.webp" width="960" height="542" aria-label="A few moments from the pyTo3D app demo: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.">
+            <source src="figures/app_teaser.mp4" type="video/mp4">
+          </video>
+          <figcaption>A few moments from the app: a phone video and a 360 video to Gaussian splats, a panorama and a painting photo to 3D, then cleaning and a printable mesh.</figcaption>
+        </figure>
       </section>
 
       <section class="block">
@@ -102,10 +108,61 @@ pip install -e .</code></pre>
       </section>
 
       <section class="block">
+        <h2>Examples</h2>
+        <div class="prose">
+          <p>The clips below are the same examples as on the GitHub README. Each one is a short loop from the finished model.</p>
+        </div>
+        <div class="gallery">
+        <figure class="wide">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/ex_phone_video-poster.webp" width="864" height="488" aria-label="Phone video of The Wave, Arizona, turned into a Gaussian splat">
+            <source src="figures/ex_phone_video.mp4" type="video/mp4">
+          </video>
+          <figcaption>Phone video to a Gaussian splat. A handheld iPhone video of The Wave, Arizona: the cameras and points appear in capture order, the splat sharpens through training, then the camera flies along the capture path and circles the model.</figcaption>
+        </figure>
+        <figure class="wide">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/ex_360_video-poster.webp" width="768" height="432" aria-label="360 video walk through Wall Street in Bryce Canyon, turned into a Gaussian splat">
+            <source src="figures/ex_360_video.mp4" type="video/mp4">
+          </video>
+          <figcaption>360 video to a Gaussian splat. A walk through Wall Street in <a href="https://www.nps.gov/brca/">Bryce Canyon National Park</a>, Utah, filmed with a 360 camera and solved as one camera rig of 12 views.</figcaption>
+        </figure>
+        <figure class="wide">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/ex_panorama-poster.webp" width="896" height="380" aria-label="iPhone panorama of White Pocket, Arizona, turned into a 3D scene">
+            <source src="figures/ex_panorama.mp4" type="video/mp4">
+          </video>
+          <figcaption>Panorama to a 3D scene. Depth estimated from one iPhone panorama of White Pocket, Arizona, seen from around the camera.</figcaption>
+        </figure>
+        <figure>
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/ex_photo-poster.webp" width="600" height="800" aria-label="Photo of van Gogh's Self-Portrait turned into a depth model">
+            <source src="figures/ex_photo.mp4" type="video/mp4">
+          </video>
+          <figcaption>Single photo to 3D. A photo of Vincent van Gogh&#8217;s <em>Self-Portrait</em> at the <a href="https://harvardartmuseums.org/">Harvard Art Museums</a>, turned into a depth model.</figcaption>
+        </figure>
+        <figure>
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/ex_print-poster.webp" width="840" height="840" aria-label="The same model closed into a hole-filled solid on a flat base for 3D printing">
+            <source src="figures/ex_print.mp4" type="video/mp4">
+          </video>
+          <figcaption>Hole-filled printable mesh. The same model after cleaning, closed into one solid on a flat base, ready for a slicer.</figcaption>
+        </figure>
+        <figure>
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/ex_painting_splat-poster.webp" width="480" height="852" aria-label="A short handheld clip of a painting turned into a Gaussian splat">
+            <source src="figures/ex_painting_splat.mp4" type="video/mp4">
+          </video>
+          <figcaption>An early test: a short handheld clip of a painting, turned into a splat.</figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section class="block">
         <h2>Running it</h2>
         <div class="prose">
           <p>Run <code>pyto3d-app</code> to open the app in your browser, or <code>pyto3d photo.jpg</code> on the command line. Drop a file on the start page, or pick <strong>Photo types</strong>, <strong>Video types</strong> or <strong>Open model</strong>. The steps are <strong>Open</strong>, <strong>Preview</strong>, <strong>Build 3D</strong>, <strong>View &amp; scale</strong> and <strong>Model tools</strong>. It checks memory, processor cores and GPU (NVIDIA CUDA or Apple silicon) and picks working sizes to match, so the same steps run on a small laptop or a large workstation. Five notebooks run every step in Python: single photo, panorama, 360 photo, phone video and 360 video.</p>
         </div>
+        <figure class="media-block" style="margin-top:2rem">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="figures/app_calibration-poster.webp" width="960" height="542" aria-label="Setting the real size in the app with two known objects">
+            <source src="figures/app_calibration.mp4" type="video/mp4">
+          </video>
+          <figcaption>Setting the real size with two known objects. Each known length has its own colour, as a line with two dots on the model and as a row in the side panel.</figcaption>
+        </figure>
       </section>
 
       <section class="block">
